@@ -11,3 +11,5 @@
   - [ВГ](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/leap_year.ipynb)
 
   - [dC](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/while_cycle.ipynb)
+
+  -[И](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/agent)
