@@ -1,0 +1,57 @@
+@startuml
+
+class "Врач-травматолог" as Doctor {
+  - id : UUID
+  - role : Role
+  + открытьМодуль()
+  + ввестиДанныеПациента()
+}
+
+class "Веб-интерфейс" as UI {
+  - session : Session
+  + получитьРоль()
+  + отправитьДанные()
+  + отобразитьПрогноз()
+}
+
+class "Backend API" as Backend {
+  - authService : AuthService
+  - predictionService : PredictionService
+  + проверитьРоль()
+  + создатьОценку()
+  + запроситьПрогноз()
+}
+
+class "PostgreSQL" as DB {
+  + patients : Table
+  + users : Table
+  + predictions : Table
+  + найтиПациента(id)
+  + сохранитьПрогноз()
+}
+
+class "ML-сервис" as ML {
+  - model : PredictModel
+  + predict(features) : Prediction
+}
+
+class "Patient" as Patient {
+  - id : UUID
+  - данные : MedicalRecord
+}
+
+class "Prediction" as Prediction {
+  - probability : float
+  - recommendations : List<String>
+}
+
+Doctor "1" --> "1" UI : использует
+UI "1" --> "1" Backend : REST /api
+Backend "1" --> "1" DB : JDBC
+Backend "1" --> "1" ML : HTTP /predict
+DB "1" *-- "*" Patient : хранит
+DB "1" *-- "*" Prediction : хранит
+ML ..> Prediction : создаёт
+UI ..> Prediction : отображает
+
+@enduml

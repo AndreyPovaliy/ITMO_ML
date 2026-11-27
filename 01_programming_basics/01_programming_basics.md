@@ -12,4 +12,14 @@
 
   - [dC](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/while_cycle.ipynb)
 
-  -[И](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/agent)
+  - [АлФ](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/root_function.ipynb)
+
+  - [П2f](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/procedural_paradigm.ipynb)
+
+  - [G](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/git_work.ipynb)
+
+  - [П3](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/object_model.ipynb)
+
+  - [П4](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/class_diagram.ipynb)
+
+  -[И](https://github.com/AndreyPovaliy/ITMO_ML/blob/main/01_programming_basics/agent/log_out.ipynb)

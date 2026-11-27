@@ -1,0 +1,52 @@
+@startuml
+
+class Doctor {
+  - name : String
+  - role : Role
+  + openModule() : void
+  + inputPatientData() : void
+}
+
+class UI {
+  + showModule() : void
+  + displayResult(p : Prediction) : void
+}
+
+class Backend {
+  + getRole(username : String, password : String) : Role
+  + validateRole(role : Role) : boolean
+  + savePatientData(patient : Patient) : void
+  + makePrediction(patient : Patient) : Prediction
+}
+
+class DB {
+  + selectPatient(id : int) : Patient
+  + savePrediction(p : Prediction) : void
+}
+
+class ML_Model {
+  + predict(patient : Patient) : Prediction
+}
+
+class Patient {
+  - id : int
+  - name : String
+  - condition : String
+  - treatment : String
+}
+
+class Prediction {
+  - probability : float
+  - recommendations : String
+}
+
+Doctor "1" --> "1" UI : использует
+UI "1" --> "1" Backend : REST /api
+Backend "1" --> "1" DB : читает/пишет
+Backend "1" --> "1" ML_Model : HTTP /predict
+DB "1" *-- "0..*" Patient : хранит
+Backend ..> Prediction : создаёт
+ML_Model ..> Prediction : возвращает
+UI ..> Prediction : отображает
+
+@enduml
