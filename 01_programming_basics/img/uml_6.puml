@@ -1,57 +1,36 @@
 @startuml
+title П4. Объектная диаграмма последовательности
+autonumber
 
-class "Врач-травматолог" as Doctor {
-  - id : UUID
-  - role : Role
-  + открытьМодуль()
-  + ввестиДанныеПациента()
-}
+actor "Врач-травматолог" as Doctor
+participant ":UI" as UI
+participant ":Backend" as Backend
+participant ":DB" as DB
+participant ":MLService" as ML
 
-class "Веб-интерфейс" as UI {
-  - session : Session
-  + получитьРоль()
-  + отправитьДанные()
-  + отобразитьПрогноз()
-}
+Doctor -> UI : openModule()
+UI -> Backend : getRole(userId)
+Backend -> DB : selectRole(userId)
+DB --> Backend : role : Role
+Backend --> UI : role : Role
 
-class "Backend API" as Backend {
-  - authService : AuthService
-  - predictionService : PredictionService
-  + проверитьРоль()
-  + создатьОценку()
-  + запроситьПрогноз()
-}
+Doctor -> UI : inputPatientData(patientId)
+UI -> Backend : getPatient(patientId)
+Backend -> DB : selectPatient(patientId)
+DB --> Backend : patient : Patient
+Backend --> UI : patient : Patient
 
-class "PostgreSQL" as DB {
-  + patients : Table
-  + users : Table
-  + predictions : Table
-  + найтиПациента(id)
-  + сохранитьПрогноз()
-}
+UI -> Backend : makePrediction(patient)
+activate Backend
+Backend -> ML : predict(features)
+activate ML
+ML --> Backend : prediction : Prediction
+deactivate ML
+Backend -> DB : savePrediction(prediction)
+DB --> Backend : ok
+Backend --> UI : prediction : Prediction
+deactivate Backend
 
-class "ML-сервис" as ML {
-  - model : PredictModel
-  + predict(features) : Prediction
-}
-
-class "Patient" as Patient {
-  - id : UUID
-  - данные : MedicalRecord
-}
-
-class "Prediction" as Prediction {
-  - probability : float
-  - recommendations : List<String>
-}
-
-Doctor "1" --> "1" UI : использует
-UI "1" --> "1" Backend : REST /api
-Backend "1" --> "1" DB : JDBC
-Backend "1" --> "1" ML : HTTP /predict
-DB "1" *-- "*" Patient : хранит
-DB "1" *-- "*" Prediction : хранит
-ML ..> Prediction : создаёт
-UI ..> Prediction : отображает
-
+UI --> Doctor : displayResult(prediction)
+note right of UI : «Операция целесообразна»\n(вероятность 78%)
 @enduml

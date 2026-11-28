@@ -1,48 +1,49 @@
 @startuml
+title П2f. Функциональная модель с обработкой ошибок
 autonumber
 
-actor "Врач-травматолог" as Doctor
-participant "Веб-интерфейс" as UI
-participant "Backend API" as Backend
-participant "PostgreSQL" as DB
-participant "ML-сервис" as ML
+participant "main()" as Main
+participant "проверитьРоль(userId)\n: Role" as CheckRole
+participant "получитьПациента(patientId)\n: Patient" as GetPatient
+participant "спрогнозировать(features)\n: Prediction" as Predict
+participant "сохранитьПрогноз(p)\n: boolean" as Save
 
-Doctor -> UI : Открыть главный модуль
-UI -> Backend : GET /api/auth/role
-Backend -> DB : SELECT role FROM users WHERE id = ?
-DB --> Backend : role
-
+Main -> CheckRole : userId : UUID
+activate CheckRole
 alt Роль не подтверждена
-    Backend --> UI : 403 Forbidden
-    UI --> Doctor : Сообщение об ошибке доступа
+    CheckRole --> Main : null : Role
+    note right of Main : вывод «403 / нет доступа»
 else Роль подтверждена
-    Backend --> UI : 200 OK {role}
+    CheckRole --> Main : role : Role
 end
+deactivate CheckRole
 
-Doctor -> UI : Ввести данные пациента
-UI -> Backend : POST /api/preop-assessment
-Backend -> DB : SELECT * FROM patients WHERE id = ?
-DB --> Backend : Данные пациента
-
+Main -> GetPatient : patientId : UUID
+activate GetPatient
 alt Пациент не найден
-    Backend --> UI : 404 Not Found
-    UI --> Doctor : Ошибка: пациент не найден
+    GetPatient --> Main : null : Patient
+    note right of Main : вывод «404 / пациент не найден»
 else Пациент найден
-    Backend -> ML : POST /predict (features)
-    activate ML
-    alt ML-сервис недоступен
-        ML --> Backend : 503 Service Unavailable
-        Backend --> UI : 502 Bad Gateway
-        UI --> Doctor : Ошибка прогноза, повторите позже
-    else Успешный прогноз
-        ML --> Backend : {probability: 0.78, recommendations}
-    end
-    deactivate ML
+    GetPatient --> Main : patient : Patient
+end
+deactivate GetPatient
 
-    Backend -> DB : INSERT INTO predictions (...)
-    Backend --> UI : 200 OK JSON {probability, recommendations}
-    UI --> Doctor : Отобразить прогноз и рекомендации
-    note right of UI : «Операция целесообразна» (вероятность 78%)
+Main -> Predict : features : float[]
+activate Predict
+alt ML-сервис недоступен
+    Predict --> Main : null : Prediction
+    note right of Main : вывод «502 / повторите позже»
+else Успешный прогноз
+    Predict --> Main : prediction : Prediction\n{вероятность, рекомендации}
+end
+deactivate Predict
+
+alt prediction != null
+    Main -> Save : p : Prediction
+    activate Save
+    Save --> Main : ok : boolean
+    deactivate Save
+    note right of Main : отобразить прогноз и рекомендации
 end
 
 @enduml

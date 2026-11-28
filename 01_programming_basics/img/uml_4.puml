@@ -1,31 +1,19 @@
 @startuml
+title П2. Системная диаграмма последовательности
 autonumber
 
-participant "Врач-травматолог" as Doctor
-participant "Веб-интерфейс" as UI
-participant "Backend API" as Backend
-participant "База данных PostgreSQL" as DB
-participant "ML Модель (Predict)" as ML_Model
+actor "Врач-травматолог" as Doctor
+participant "Система поддержки\nпредоперационных решений" as System
 
-Doctor -> UI : Открывает главный модуль
-UI -> Backend : Получает ролевые права
-Backend -> DB : Валидация роли
-DB --> Backend : Ответ с ролью
-Backend --> UI : Роль подтверждена
+Doctor -> System : открытьМодуль()
+System --> Doctor : форма ввода / главный экран
 
-Doctor -> UI : Вводит данные пациента
-UI -> Backend : POST /api/preop-assessment
-Backend -> DB : SELECT * FROM patients WHERE id = ?
-DB --> Backend : Данные пациента
+Doctor -> System : ввестиДанныеПациента(patientId)
+System --> Doctor : данные пациента
 
-Backend -> ML_Model : GET /predict
-activate ML_Model
-ML_Model --> Backend : Ответ с вероятностью 78% + рекомендации
-deactivate ML_Model
+Doctor -> System : запроситьПрогноз(patientId)
+System --> Doctor : прогноз {вероятность, рекомендации}
 
-Backend --> UI : JSON с результатом прогноза
-UI --> Doctor : Отображение результата
-
-note right of Backend : Предоперационный прогноз: "Операция целесообразна"
+Doctor -> System : сохранитьРезультат(прогноз)
+System --> Doctor : подтверждение сохранения
 @enduml
-```
