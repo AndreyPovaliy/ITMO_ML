@@ -1,0 +1,78 @@
+@startuml
+skinparam linetype ortho
+left to right direction
+
+' ---------- Справочники ----------
+
+entity "режиссеры" as directors {
+  * id : bigint <<PK>>
+  --
+  * имя : varchar(100)
+}
+
+entity "актеры" as actors {
+  * id : bigint <<PK>>
+  --
+  * имя : varchar(100)
+}
+
+entity "страны_производства" as countries {
+  * id : bigint <<PK>>
+  --
+  * название_страны : varchar(100)
+}
+
+entity "награды" as awards_catalog {
+  * id : bigint <<PK>>
+  --
+  * название_награды : varchar(200)
+  note: категория (Оскар, Голден Глобус и т.п.)
+}
+
+' ---------- Основная сущность ----------
+
+entity "фильмы" as movies {
+  * id : bigint <<PK>>
+  --
+  * название : varchar(200)
+  * год_выпуска : int
+  * бюджет : decimal(15,2)
+  * режиссер_id : bigint <<FK>>
+}
+
+' ---------- Связующие таблицы ----------
+
+entity "связь_фильм_актер" as film_actors {
+  * id : bigint <<PK>>
+  --
+  * фильм_id : bigint <<FK>>
+  * актер_id : bigint <<FK>>
+}
+
+entity "связь_фильм_страна" as film_countries {
+  * id : bigint <<PK>>
+  --
+  * фильм_id : bigint <<FK>>
+  * страна_id : bigint <<FK>>
+}
+
+entity "фильм_награда" as movie_awards {
+  * id : bigint <<PK>>
+  --
+  * фильм_id : bigint <<FK>>
+  * награда_id : bigint <<FK>>
+  * результат : varchar(50)
+  note: номинация / победа
+}
+
+' ---------- Связи ----------
+
+movies ||--o{ directors : "режиссер"
+movies ||--o{ film_actors : "в составе"
+actors ||--o{ film_actors : "играет в"
+movies ||--o{ film_countries : "производство"
+countries ||--o{ film_countries : "страна съемок"
+movies ||--o{ movie_awards : "получил"
+awards_catalog ||--o{ movie_awards : "присуждена"
+
+@enduml

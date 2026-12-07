@@ -1,0 +1,83 @@
+@startuml
+skinparam linetype ortho
+skinparam entityFontStyle bold
+title БД СППВР ТЭП КС (Фрагмент, 3НФ)
+
+entity "пациенты" as patients {
+  * id : bigint <<PK>>
+  --
+  * date_of_birth : date
+  * weight : float(5,2)
+  * gender : varchar(10)
+}
+
+entity "диагностика_суставов" as joint_pathologies {
+  * id : bigint <<PK>>
+  --
+  * patient_id : bigint <<FK>> -> patients
+  * diagnosis : varchar(255)
+  * k_l_stage : int
+  * baseline_rom : float(4,2)
+  * pain_vas : int
+}
+
+entity "коморбидности" as comorbidities {
+  * id : bigint <<PK>>
+  --
+  * patient_id : bigint <<FK>> -> patients
+  * type : varchar(100)
+  * severity : int
+  * is_contraindication : boolean
+}
+
+entity "клинические_показатели" as clinical_features {
+  * id : bigint <<PK>>
+  --
+  * patient_id : bigint <<FK>> -> patients
+  * age_at_snapshot : int
+  * bmi_value : float(5,2)
+  * diabetes_present : boolean
+  * osteoporosis_present : boolean
+}
+
+entity "журналы_операций" as surgery_logs {
+  * id : bigint <<PK>>
+  --
+  * patient_id : bigint <<FK>> -> patients
+  * operation_date : date
+  * implant_type : varchar(100)
+  * technique_used : varchar(100)
+  * duration_hours : double(5,2)
+}
+
+entity "модели_искусственного_интеллекта" as ml_models {
+  * id : bigint <<PK>>
+  --
+  * model_version : varchar(50)
+  * accuracy : decimal(5,3)
+  * sensitivity : decimal(5,3)
+  * specificity : decimal(5,3)
+  * auc_roc : decimal(5,3)
+}
+
+entity "реестр_прогнозов" as prediction_log {
+  * id : bigint <<PK>>
+  --
+  * patient_id : bigint <<FK>> -> patients
+  * model_version_id : bigint <<FK>> -> ml_models
+  * clinical_data_snapshot_id : bigint <<FK>> -> clinical_features
+  * operation_date_snapshot : date
+  * success_probability : float(5,4)
+  * is_critical_risk : boolean
+  * recommendation_text : varchar(255)
+}
+
+patients ||--o{ joint_pathologies : "имеет"
+patients ||--o{ comorbidities : "имеет"
+patients ||--o{ clinical_features : "обладает данными"
+patients ||--o{ surgery_logs : "перенес(а)"
+prediction_log --|| ml_models : "применил модель"
+prediction_log ..> clinical_features : "использует показатели"
+prediction_log ..> prediction_log : "исторический реестр"
+
+@enduml
