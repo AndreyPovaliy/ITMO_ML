@@ -1,6 +1,6 @@
 [2. Дисциплина "Разработка и проектирование баз данных"](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development), старший преподаватель Ямщиков Денис Викторович:	
-- [ЛАБОРАТОРНАЯ РАБОТА 1_1](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_1)
-- [ЛАБОРАТОРНАЯ РАБОТА 1_2](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_1)
+- [ЛАБОРАТОРНАЯ РАБОТА 1_1](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_1/P1_1.ipynb)
+- [ЛАБОРАТОРНАЯ РАБОТА 1_2](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_1/P1_1.ipynb)
 - [ЛАБОРАТОРНАЯ РАБОТА 2](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_2/lesson_2.sql)
 - [ЛАБОРАТОРНАЯ РАБОТА 3](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_3/lesson_3.sql)
 <!-- - [ЛАБОРАТОРНАЯ РАБОТА 4_1](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_4/lesson_4_1.sql) -->
