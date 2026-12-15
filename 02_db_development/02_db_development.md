@@ -8,6 +8,6 @@
 - [ЛАБОРАТОРНАЯ РАБОТА 5_1](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_5/lesson_5_1.sql)
 - [ЛАБОРАТОРНАЯ РАБОТА 5_2](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_5/lesson_5_2.sql)
 - [ЛАБОРАТОРНАЯ РАБОТА 6](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_6/lesson_6.sql)
-<!-- - [ЛАБОРАТОРНАЯ РАБОТА 7](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_7) -->
+- [ЛАБОРАТОРНАЯ РАБОТА 7](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_7/lesson_7.ipynb)
 <!-- - [ЛАБОРАТОРНАЯ РАБОТА 8](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/lesson_8) -->
 - [Демонстрация для зачета](https://github.com/AndreyPovaliy/ITMO_ML/tree/main/02_db_development/out.txt)
