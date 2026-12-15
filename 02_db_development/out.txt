@@ -1,0 +1,13 @@
+                                  List of functions
+     Schema      |        Name        | Result data type | Argument data types | Type 
+-----------------+--------------------+------------------+---------------------+------
+ CustomerDetails | fn_instransactions | trigger          |                     | func
+(1 row)
+
+                                                                                                                                 List of functions
+       Schema       |         Name          |                                                                Result data type                                                                 |                             Argument data types                             | Type 
+--------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+------
+ TransactionDetails | fn_intcalc            | numeric                                                                                                                                         | amount numeric, fromdate date, todate date, interestrate numeric DEFAULT 10 | func
+ TransactionDetails | fn_returntransactions | TABLE(transactionid bigint, customerid bigint, transactiondescription character varying, dateentered timestamp without time zone, amount money) | custid bigint                                                               | func
+(2 rows)
+
